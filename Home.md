@@ -70,16 +70,18 @@ The file itself is an XML file is divided into several sections containing lists
 * `<data>`
     * Data are configurable parameters which are loaded and used by the program during runtime. Because they are stored in the config file, they allow the behavior of the system to be changed even without physical access to the mobile phone.
 
+**Example**
 `
+
     <?xml version="1.0"?>
+
     <configuration id="oread-config" version="1.5" creation-date="9430780188001">
         <module-list>
-            <module id="main" type="system"/>
-            <module id="bluetooth" type="comm"/>
-            <module id="network" type="comm"/>
-            <module id="fd_control" type="device"/>
+            <module id="main" type="system"></module>
+            <module id="bluetooth" type="comm"></module>
+            <module id="network" type="comm"></module>
+            <module id="fd_control" type="device"></module>
         </module-list>
-
         <condition-list>
             <condition id="cond_diag"
                        procedure="diagnostics"
@@ -87,7 +89,6 @@ The file itself is an XML file is divided into several sections containing lists
                 getCurrentHour() != 24;
             </condition>
         </condition-list>
-
         <procedure-list>
             <procedure id="diagnostics">
                 <task id="comm.bluetooth.start" params=""/>
@@ -123,11 +124,9 @@ The file itself is an XML file is divided into several sections containing lists
                 <task id="comm.bluetooth.stop" params=""/>
             </procedure>
         </procedure=list>
-
         <data-list>
             <data id="custom_sleep_interval" type="long" value="62000"/>
         </data-list>
-
     </configuration>
 `
 
