@@ -70,6 +70,68 @@ The file itself is an XML file is divided into several sections containing lists
 * `<data>`
     * Data are configurable parameters which are loaded and used by the program during runtime. Because they are stored in the config file, they allow the behavior of the system to be changed even without physical access to the mobile phone.
 
+`
+    <?xml version="1.0"?>
+    <configuration id="oread-config" version="1.5" creation-date="9430780188001">
+        <module-list>
+            <module id="main" type="system"/>
+            <module id="bluetooth" type="comm"/>
+            <module id="network" type="comm"/>
+            <module id="fd_control" type="device"/>
+        </module-list>
+
+        <condition-list>
+            <condition id="cond_diag"
+                       procedure="diagnostics"
+                       description="Diagnostic test for control mechanisms">
+                getCurrentHour() != 24;
+            </condition>
+        </condition-list>
+
+        <procedure-list>
+            <procedure id="diagnostics">
+                <task id="comm.bluetooth.start" params=""/>
+                <task id="comm.bluetooth.connectByName" params="HC-05"/>
+                <task id="device.fd_control.start" params=""/>
+
+                <!-- Pump in clean water -->
+                <task id="device.fd_control.startCleanWaterDispense" params=""/>
+                <task id="system.main.wait" params="20000"/>
+                <task id="device.fd_control.stopCleanWaterDispense" params=""/>
+
+                <!-- Drain the reservoir -->
+                <task id="device.fd_control.openValve" params=""/>
+                <task id="system.main.wait" params="20000"/>
+                <task id="device.fd_control.closeValve" params=""/>
+
+                <!-- Drain the reservoir -->
+                <task id="device.fd_control.openValve" params=""/>
+                <task id="system.main.wait" params="20000"/>
+                <task id="device.fd_control.closeValve" params=""/>
+
+                <!-- Pump in sample water -->
+                <task id="device.fd_control.startPump" params=""/>
+                <task id="system.main.wait" params="20000"/>
+                <task id="device.fd_control.stopPump" params=""/>
+
+                <!-- Drain the reservoir -->
+                <task id="device.fd_control.openValve" params=""/>
+                <task id="system.main.wait" params="20000"/>
+                <task id="device.fd_control.closeValve" params=""/>
+
+                <task id="device.fd_control.stop" params=""/>
+                <task id="comm.bluetooth.stop" params=""/>
+            </procedure>
+        </procedure=list>
+
+        <data-list>
+            <data id="custom_sleep_interval" type="long" value="62000"/>
+        </data-list>
+
+    </configuration>
+`
+
+
 ##Running the Program##
 #### I. Setting up the Hardware
 1. Open the Power Module casing.
