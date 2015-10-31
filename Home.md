@@ -8,6 +8,7 @@ The Mining Sensors Project is an initiative to develop Wireless Sensor Networks 
 **Who are involved in this project?**
 
 The project is a joint effort between different departments in several universities across Metro Manila.
+
 1. University of the Philippines' Chemistry Department
 1. Ateneo de Manila University's Environmental Science, Chemistry, DISCS, and ECCE Department
 1. University of Sto. Thomas' ECE Department
