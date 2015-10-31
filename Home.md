@@ -19,6 +19,7 @@ The project is a joint effort between different departments in several universit
 - **Instructions**
     1. Download the [latest *.APK file](https://github.com/Francis-T/oread-v1/tree/master/APKs) to the mobile phone.
     1. Using the mobile phone's file manager interface, locate the APK file and install it. Congratulations, you now have the latest working version of OreadV1!
+
 #### II. Arduino
 - **Requirements**
     - Arduino IDE (pref v1.0.5)
@@ -34,6 +35,7 @@ The project is a joint effort between different departments in several universit
     1. Upload the sketch to your Arduino board
 
 ##Development##
+
 #### I. Android
 - **Requirements**
     - Android SDK9 to SDK18
