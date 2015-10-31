@@ -2,20 +2,48 @@
 
 ##Overview##
 **What is the Mining Sensors Project?**
+
 The Mining Sensors Project is an initiative to develop Wireless Sensor Networks (WSNs) for assessing the Water Quality and Heavy Metal Content of river water in mountainous far-flung areas where small-scale mining activities take place. In addition to being a solid platform for monitoring river quality for scientific and environmental purposes, it also aims to be an early-warning system for residents in such areas who interact with the river on a daily basis.
 
 **Who are involved in this project?**
-The project is a collaboration of several departments in various universities across Metro Manila.
+
+The project is a joint effort between different departments in several universities across Metro Manila.
 1. University of the Philippines' Chemistry Department
 1. Ateneo de Manila University's Environmental Science, Chemistry, DISCS, and ECCE Department
 1. University of Sto. Thomas' ECE Department
 
-
 ##Installation##
 #### I. Android
-
-
+- **Requirements**
+    - An Android Mobile Phone running Android v11 (HoneyComb) to v18 (JellyBean)
+- **Instructions**
+    1. Download the [latest *.APK file](https://github.com/Francis-T/oread-v1/tree/master/APKs) to the mobile phone.
+    1. Using the mobile phone's file manager interface, locate the APK file and install it. Congratulations, you now have the latest working version of OreadV1!
 #### II. Arduino
+- **Requirements**
+    - Arduino IDE (pref v1.0.5)
+    - An Arduino Mega 2560 board or any equivalent
+    - An Arduino Uno board or any equivalent
+- **Instructions**
+    1. Download the [latest *.INO file](https://github.com/Francis-T/oread-v1/tree/master/Arduino/ino_files).
+    1. Open the INO file in the Arduino IDE. There are two different INO files you can choose to load.
+        - oread_arduino.ino: Contains source code for the Sensor Array Module; runs on Arduino Mega 2560
+        - autosampler_arduino.ino: Contains code code for the Autosampler Module; runs on Arduino Uno
+    1. Connect the Arduino board to your computer via USB
+    1. Remember to use the correct settings  under "Tools > Board", "Tools > Settings", and "Tools > Programmer" depending on the Arduino board you are using.
+    1. Upload the sketch to your Arduino board
+
+##Development##
+#### I. Android
+- **Requirements**
+    - Android SDK9 to SDK18
+    - Several Libraries: android-support-v4, apache-mime4j, httpmime, appcompat-v7, android-support-v7-appcompat
+    - An Android IDE for a quick and painless build
+- **Instructions**
+    1. Clone the Android code from [this part](https://github.com/Francis-T/oread-v1/tree/master/OreadV1Android) of the repository on to your computer.
+    1. Add the "OreadV1Android" directory as a new project into your IDE
+    1. Download the necessary libraries and import them into your new project
+    1. Build the code from your IDE of choice
 
 ##Configuration##
 The system uses configuration files stored on a remote server to determine its operation parameters as well as the sequences of tasks that it must perform.
